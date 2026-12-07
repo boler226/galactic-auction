@@ -27,7 +27,7 @@ async def lifespan(_: FastAPI) -> AsyncIterator[None]:
 def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
-        version="0.3.0",
+        version=settings.app_version,
         description="High-load galactic artifact auction.",
         lifespan=lifespan,
         debug=settings.debug,

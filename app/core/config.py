@@ -21,6 +21,7 @@ class Settings(BaseSettings):
 
     app_env: Literal["sandbox", "production", "test"] = "sandbox"
     app_name: str = "Galactic Auction"
+    app_version: str = "0.3.0"
     debug: bool = False
 
     # PostgreSQL: no defaults for credentials and DB name on purpose

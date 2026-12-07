@@ -1,0 +1,43 @@
+# DVO-L4-3C8B52
+image:
+  repository: ghcr.io/boler226/galactic-auction
+  tag: gitops-v1.0.0
+  pullPolicy: IfNotPresent
+migrations:
+  imageTag: gitops-v1.0.0
+imagePullSecrets: []
+replicaCount: 2
+service:
+  type: ClusterIP
+  port: 80
+  nodePort: null
+containerPort: 8000
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: 500m, memory: 256Mi}
+migrationResources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "1", memory: 256Mi}
+config:
+  APP_ENV: sandbox
+  APP_NAME: Galactic Auction GitOps
+  DEBUG: "false"
+  POSTGRES_DB: galactic_auction_lab
+  POSTGRES_USER: lab_user
+  DB_POOL_SIZE: "5"
+  DB_MAX_OVERFLOW: "5"
+postgres:
+  image: postgres:16-alpine
+  port: 5432
+  replicaCount: 1
+  resources:
+    requests: {cpu: 100m, memory: 128Mi}
+    limits: {cpu: "1", memory: 512Mi}
+persistence:
+  enabled: true
+  size: 1Gi
+  storageClass: ""
+ingress:
+  enabled: false
+  className: nginx
+  host: auction.local

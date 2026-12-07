@@ -34,6 +34,8 @@ COPY --from=builder /opt/venv /opt/venv
 COPY --chown=appuser:appuser . .
 
 USER appuser
+ARG APP_VERSION=0.3.0
+ENV APP_VERSION=${APP_VERSION}
 EXPOSE 8000
 
 # apply migrations, then start the server (exec = uvicorn gets SIGTERM directly)

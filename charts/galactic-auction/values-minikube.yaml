@@ -1,0 +1,8 @@
+image:
+  tag: gitops-v1.0.0
+  pullPolicy: Always
+
+replicaCount: 2
+
+ingress:
+  enabled: false
