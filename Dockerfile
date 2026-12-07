@@ -3,6 +3,10 @@
 # ---------- Stage 1: builder (install dependencies into a virtualenv) ----------
 FROM python:3.12-slim AS builder
 
+RUN apt-get update \
+    && apt-get install -y --only-upgrade zlib1g \
+    && rm -rf /var/lib/apt/lists/*
+
 ENV PIP_NO_CACHE_DIR=1 \
     PIP_DISABLE_PIP_VERSION_CHECK=1
 
