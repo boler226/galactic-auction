@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/boler226/galactic-auction.git
-    targetRevision: codex/devops-lab5-gitops
+    targetRevision: devops-lab5-gitops
     path: argocd-apps
   destination:
     server: https://kubernetes.default.svc

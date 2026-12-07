@@ -1,6 +1,6 @@
 # ЛР‑5. GitOps з Argo CD
 
-Гілка `codex/devops-lab5-gitops` містить кореневий Application у `bootstrap/`, дочірній Application у `argocd-apps/` та Helm-чарт з ЛР‑4 у `charts/galactic-auction/`. Чарт створює PostgreSQL і запускає Alembic перед розгортанням API. Паролі PostgreSQL і ключ JWT генеруються в окремому namespace під час синхронізації та зберігаються в Kubernetes Secret. При повторній синхронізації Secret зберігає свої значення.
+Гілка `devops-lab5-gitops` містить кореневий Application у `bootstrap/`, дочірній Application у `argocd-apps/` та Helm-чарт з ЛР‑4 у `charts/galactic-auction/`. Чарт створює PostgreSQL і запускає Alembic перед розгортанням API. Паролі PostgreSQL і ключ JWT генеруються в окремому namespace під час синхронізації та зберігаються в Kubernetes Secret. При повторній синхронізації Secret зберігає свої значення.
 
 ## Перший реліз
 

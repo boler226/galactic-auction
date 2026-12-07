@@ -1,4 +1,3 @@
-# DVO-L4-3C8B52
 apiVersion: batch/v1
 kind: Job
 metadata:
@@ -7,7 +6,6 @@ metadata:
   labels:
     {{- include "auction.labels" . | nindent 4 }}
   annotations:
-    {{- include "auction.annotations" . | nindent 4 }}
     argocd.argoproj.io/hook: Sync
     argocd.argoproj.io/hook-delete-policy: BeforeHookCreation,HookSucceeded
     argocd.argoproj.io/sync-wave: "1"
@@ -19,8 +17,6 @@ spec:
       labels:
         app: auction-migrations
         {{- include "auction.labels" . | nindent 8 }}
-      annotations:
-        {{- include "auction.annotations" . | nindent 8 }}
     spec:
       restartPolicy: Never
       {{- with .Values.imagePullSecrets }}

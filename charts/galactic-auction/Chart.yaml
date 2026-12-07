@@ -1,4 +1,3 @@
-# DVO-L4-3C8B52
 apiVersion: v2
 name: galactic-auction
 description: Galactic Auction FastAPI and PostgreSQL for Argo CD
