@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/boler226/galactic-auction.git
-    targetRevision: devops-lab5-gitops
+    targetRevision: devops-lab6-rollouts
     path: charts/galactic-auction
     helm:
       valueFiles:
@@ -15,9 +15,29 @@ spec:
   destination:
     server: https://kubernetes.default.svc
     namespace: galactic-auction-gitops
+  ignoreDifferences:
+    - group: ""
+      kind: Service
+      name: auction-galactic-auction-app
+      namespace: galactic-auction-gitops
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
+    - group: ""
+      kind: Service
+      name: auction-galactic-auction-app-preview
+      namespace: galactic-auction-gitops
+      jsonPointers:
+        - /spec/selector/rollouts-pod-template-hash
   syncPolicy:
     automated:
       prune: true
-      selfHeal: false
+      selfHeal: true
+    retry:
+      limit: 5
+      backoff:
+        duration: 10s
+        factor: 2
+        maxDuration: 3m
     syncOptions:
       - CreateNamespace=true
+      - RespectIgnoreDifferences=true
